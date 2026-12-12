@@ -72,7 +72,7 @@ describe("completeness", () => {
   const clinic = DEFAULT_ONBOARDING_POLICIES.clinic;
   it("exports a default policy for every vertical", () => {
     expect(Object.keys(DEFAULT_ONBOARDING_POLICIES).sort()).toEqual([
-      "clinic", "dental", "hospital", "kiorex", "lab", "nurse", "pharmacy", "radiology",
+      "clinic", "dental", "hospital", "kiorex", "kiorly", "lab", "nurse", "pharmacy", "radiology",
     ]);
   });
   it("achieves levels cumulatively", () => {
@@ -121,7 +121,7 @@ describe("completeness", () => {
     expect(assessCompleteness(rec({ nameEn: "A B", approxAgeYears: 400, sex: "male" }), DEFAULT_ONBOARDING_POLICIES.lab).level).toBe("NONE");
   });
   it("emergency is never blocking: provisional with only sex and approximate age", () => {
-    for (const v of ["clinic", "hospital", "pharmacy", "lab", "radiology", "kiorex"] as const) {
+    for (const v of ["clinic", "hospital", "pharmacy", "lab", "radiology", "kiorly", "kiorex"] as const) {
       const none = assessCompleteness(rec({}), DEFAULT_ONBOARDING_POLICIES[v], "emergency");
       expect(none.blocking, v).toBe(false);
       expect(none.provisional, v).toBe(true);

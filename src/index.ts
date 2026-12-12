@@ -1,4 +1,4 @@
-export const PATIENT_IDENTITY_VERSION = "0.3.2";
+export const PATIENT_IDENTITY_VERSION = "0.5.0";
 export * from "./util.js";
 export * from "./dates.js";
 export * from "./digits.js";

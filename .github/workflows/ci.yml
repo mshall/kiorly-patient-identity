@@ -21,5 +21,5 @@ jobs:
       - run: npm run pack:local
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: kiorex-patient-identity-tarball
+          name: kiorly-patient-identity-tarball
           path: dist-pack/*.tgz

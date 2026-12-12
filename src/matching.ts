@@ -498,6 +498,11 @@ export function rankCandidates(query: PatientRecord, candidates: PatientRecord[]
 // ---------------------------------------------------------------------------------------------------------------------------
 
 export const FHIR_MATCH_GRADE_URL = "http://hl7.org/fhir/StructureDefinition/match-grade";
+export const KIORLY_FHIR_BASE = "https://kiorly.com/fhir";
+export const KIORLY_MATCH_OUTCOME_URL = `${KIORLY_FHIR_BASE}/StructureDefinition/match-outcome`;
+export const KIORLY_APPROX_AGE_URL = `${KIORLY_FHIR_BASE}/StructureDefinition/approx-age-years`;
+export const KIORLY_MOBILE_VERIFIED_URL = `${KIORLY_FHIR_BASE}/StructureDefinition/mobile-verified`;
+/** Deprecated legacy URLs: still exported so readers can recognise old records; never emitted. */
 export const KIOREX_FHIR_BASE = "https://kiorex.health/fhir";
 export const KIOREX_MATCH_OUTCOME_URL = `${KIOREX_FHIR_BASE}/StructureDefinition/match-outcome`;
 export const KIOREX_APPROX_AGE_URL = `${KIOREX_FHIR_BASE}/StructureDefinition/approx-age-years`;
@@ -531,9 +536,9 @@ export function toFhirPatient(r: PatientRecord): FhirPatient {
   const p: FhirPatient = { resourceType: "Patient" };
   if (r.id) p.id = r.id;
   const identifier: Array<{ system: string; value: string }> = [];
-  if (r.nationalId && r.nationalIdCountry) identifier.push({ system: `${KIOREX_FHIR_BASE}/identifier/national-id/${r.nationalIdCountry.toUpperCase()}`, value: stripNonDigits(r.nationalId) });
-  if (r.passportNo && r.passportCountry) identifier.push({ system: `${KIOREX_FHIR_BASE}/identifier/passport/${r.passportCountry.toUpperCase()}`, value: upperAlnum(r.passportNo) });
-  if (r.mrn) identifier.push({ system: `${KIOREX_FHIR_BASE}/identifier/mrn`, value: r.mrn });
+  if (r.nationalId && r.nationalIdCountry) identifier.push({ system: `${KIORLY_FHIR_BASE}/identifier/national-id/${r.nationalIdCountry.toUpperCase()}`, value: stripNonDigits(r.nationalId) });
+  if (r.passportNo && r.passportCountry) identifier.push({ system: `${KIORLY_FHIR_BASE}/identifier/passport/${r.passportCountry.toUpperCase()}`, value: upperAlnum(r.passportNo) });
+  if (r.mrn) identifier.push({ system: `${KIORLY_FHIR_BASE}/identifier/mrn`, value: r.mrn });
   for (const e of r.externalIds ?? []) identifier.push({ system: e.system, value: e.value });
   if (identifier.length) p.identifier = identifier;
   const name: Array<{ use: string; text: string }> = [];
@@ -545,8 +550,8 @@ export function toFhirPatient(r: PatientRecord): FhirPatient {
   if (r.sex) p.gender = r.sex;
   if (r.dob && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(r.dob)) p.birthDate = r.dob;
   const ext: NonNullable<FhirPatient["extension"]> = [];
-  if (typeof r.approxAgeYears === "number") ext.push({ url: KIOREX_APPROX_AGE_URL, valueInteger: r.approxAgeYears });
-  if (typeof r.mobileVerified === "boolean") ext.push({ url: KIOREX_MOBILE_VERIFIED_URL, valueBoolean: r.mobileVerified });
+  if (typeof r.approxAgeYears === "number") ext.push({ url: KIORLY_APPROX_AGE_URL, valueInteger: r.approxAgeYears });
+  if (typeof r.mobileVerified === "boolean") ext.push({ url: KIORLY_MOBILE_VERIFIED_URL, valueBoolean: r.mobileVerified });
   if (ext.length) p.extension = ext;
   return p;
 }
@@ -564,7 +569,7 @@ export interface FhirMatchBundle {
 /**
  * Patient/$match style searchset. One entry per result that is a real candidate (INSUFFICIENT_INFO results are not entries).
  * `search.score` is the match score 0..1 and `search.extension` carries the `match-grade` code (certain / probable / possible /
- * certainly-not). A CONFLICT is graded `possible` and also carries the Kiorex `match-outcome` extension so callers can see it.
+ * certainly-not). A CONFLICT is graded `possible` and also carries the Kiorly `match-outcome` extension so callers can see it.
  * Results without a matching candidate record in `records` are skipped (never invented).
  */
 export function matchToFhirBundle(results: MatchResult[], records: Map<string, PatientRecord> | Record<string, PatientRecord>, policy: MatchPolicy = DEFAULT_MATCH_POLICY): FhirMatchBundle {
@@ -575,7 +580,7 @@ export function matchToFhirBundle(results: MatchResult[], records: Map<string, P
     const rec = get(r.candidateId);
     if (!grade || !rec) continue;
     const extension: Array<{ url: string; valueCode: string }> = [{ url: FHIR_MATCH_GRADE_URL, valueCode: grade }];
-    if (r.outcome === "CONFLICT") extension.push({ url: KIOREX_MATCH_OUTCOME_URL, valueCode: "CONFLICT" });
+    if (r.outcome === "CONFLICT") extension.push({ url: KIORLY_MATCH_OUTCOME_URL, valueCode: "CONFLICT" });
     entry.push({ resource: toFhirPatient({ ...rec, id: rec.id ?? r.candidateId }), search: { mode: "match", score: r.score, extension } });
   }
   return { resourceType: "Bundle", type: "searchset", total: entry.length, entry };

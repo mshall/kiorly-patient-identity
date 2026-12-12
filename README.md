@@ -1,6 +1,6 @@
-# @kiorex/patient-identity
+# @kiorly/patient-identity
 
-Pure TypeScript patient identity engine core shared by Kiorly Clinic, Kiorly Pharmacy, Lab, Radiology and the Kiorex platform. Same shape as `@kiorex/erx-core`: no database, no network, no environment reads, no framework, no runtime dependencies (`node:crypto` only). Every function is deterministic: clocks and keys are passed in by the caller. Patient values are never written into errors or logs (errors carry stable codes).
+Pure TypeScript patient identity engine core shared by Kiorly Clinic, Kiorly Pharmacy, Lab, Radiology and the Kiorly platform. Same shape as `@kiorly/erx-core`: no database, no network, no environment reads, no framework, no runtime dependencies (`node:crypto` only). Every function is deterministic: clocks and keys are passed in by the caller. Patient values are never written into errors or logs (errors carry stable codes).
 
 | Module | What |
 |---|---|
@@ -48,6 +48,7 @@ Registration modes A–G map onto workflows via `assessRegistrationMode` / `with
 
 ## Changelog
 
+- **0.5.0** (12 Dec 2026): package renamed `@kiorly/patient-identity` (tarball `kiorly-patient-identity-<version>.tgz`). New `kiorly` vertical (the old vertical id stays accepted as a deprecated alias with the same policy). FHIR extension and identifier URLs are now emitted under `KIORLY_FHIR_BASE`; the old URL constants stay exported for reading old records, never emitted. Wire prefixes (`kupid_`, `kxpr_`, token prefixes) unchanged. `PATIENT_IDENTITY_VERSION` corrected to match the package.
 - **0.4.0** (12 Dec 2026, additive): `country-config`: versioned per-country configuration (`COUNTRY_CONFIG`, `countryConfig`, `identityClaim`, `activationBlockers`, `configMatchesAdapters`). No country is government-verified; SA and AE are `none` (length check only) and `inactive-scaffold`; a test fails if an adapter status changes without the configuration. Egypt stays `format-only` (check digit not verified). No behaviour change to any adapter. Vitest **319**.
 - **0.3.2** (11 Dec 2026): review also catches a one-letter slip in a Latin spelling, a slip in the middle name and a missing space (same exact birth date, no sex conflict). Never verifies or links.
 - **0.3.1** (10 Dec 2026, V4.3 section 19): a given name mistyped by one letter is retrieved (extra blocking key: family skeleton + full birth date) and, with the same family name, exact birth date and no sex conflict, goes to review (`POSSIBLE_MATCH`). It never verifies or links by itself. Vitest **308**.

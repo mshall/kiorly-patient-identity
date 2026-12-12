@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 
 /*
- * KUPID — Kiorex Universal Patient Identifier.
+ * KUPID — Kiorly Universal Patient Identifier.
  *
  * Opaque, internally generated, never encodes nationality / DOB / sex / national ID / phone / account id.
  * Stable for the legitimate identity lifecycle; never reassigned (callers own uniqueness persistence).
@@ -10,7 +10,7 @@ import { randomBytes } from "node:crypto";
  *  - KUPID (`kupid_…`) = internal master identity within the authorized EMPI domain (this module).
  *  - Passport subject (`sub`) = authenticated account / person registry in Passport — NOT a patient master id.
  *  - Dependant id = a dependent person under a guardian account — separate patient identity when clinical.
- *  - `kiorexPatientRef` (`kxpr_…`) = pairwise, provider-scoped pseudonym (HMAC of person + org + product).
+ *  - the Passport pairwise patient ref (`kxpr_…`) = pairwise, provider-scoped pseudonym (HMAC of person + org + product).
  *    Prefer exposing `kxpr_` to providers; keep raw KUPID inside the identity domain.
  */
 
@@ -34,7 +34,7 @@ export function isKupid(value: unknown): value is string {
 
 /**
  * Pairwise provider-scoped reference from a master KUPID.
- * Distinct from Passport `kiorexPatientRef` (which keys off account `sub`); this keys off KUPID.
+ * Distinct from Passport the Passport pairwise patient ref (which keys off account `sub`); this keys off KUPID.
  * Callers supply the HMAC key material; this package never reads env.
  */
 export function providerScopedPatientRef(

@@ -1,4 +1,4 @@
-// Synthetic benchmark for @kiorex/patient-identity. Runs against the BUILT package (npm run bench builds first).
+// Synthetic benchmark for @kiorly/patient-identity. Runs against the BUILT package (npm run bench builds first).
 // All data is generated here from small name lists with a deterministic PRNG: no real people, ids or numbers.
 import { cpus, platform, arch, release, totalmem } from "node:os";
 import { writeFileSync } from "node:fs";
@@ -202,7 +202,7 @@ const total = queries.length;
 const here = dirname(fileURLToPath(import.meta.url));
 const md = `# Benchmark results
 
-Package: @kiorex/patient-identity ${PATIENT_IDENTITY_VERSION}. Synthetic data only (deterministic PRNG, seed ${SEED}). The default policy thresholds are UNCALIBRATED: these numbers describe this synthetic set, not production data.
+Package: @kiorly/patient-identity ${PATIENT_IDENTITY_VERSION}. Synthetic data only (deterministic PRNG, seed ${SEED}). The default policy thresholds are UNCALIBRATED: these numbers describe this synthetic set, not production data.
 
 ## Machine
 

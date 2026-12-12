@@ -4,7 +4,7 @@ import * as api from "../src/index.js";
 
 describe("package surface", () => {
   it("exports the version and every module's main functions", () => {
-    expect(api.PATIENT_IDENTITY_VERSION).toBe("0.3.2");
+    expect(api.PATIENT_IDENTITY_VERSION).toBe("0.5.0");
     const required = [
       "toAsciiDigits", "stripNonDigits", "normalizeArabicName", "tokenizeName", "normalizeLatinName", "transliterationKeys", "arabicToLatinKey",
       "normalizeEgyptianMobile", "normalizePhone", "getCountryAdapter", "registerCountryAdapter", "EG_GOVERNORATES", "rankCandidates", "matchRecords",
@@ -26,6 +26,6 @@ describe("package surface", () => {
   });
   it("the CommonJS require path is resolvable from the source package manifest", () => {
     const req = createRequire(import.meta.url);
-    expect(req("../package.json").name).toBe("@kiorex/patient-identity");
+    expect(req("../package.json").name).toBe("@kiorly/patient-identity");
   });
 });

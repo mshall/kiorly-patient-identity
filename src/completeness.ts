@@ -20,7 +20,6 @@ export type Vertical =
   | "radiology"
   | "hospital"
   | "kiorly"
-  | "kiorex" // deprecated alias of "kiorly", still accepted on input
   | "dental"
   | "nurse";
 
@@ -162,11 +161,6 @@ export const DEFAULT_ONBOARDING_POLICIES: Record<Vertical, VerticalOnboardingPol
   },
   kiorly: {
     vertical: "kiorly", defaultWorkflow: "standard",
-    levels: { L1: ["name", "mobile"], L2: ["dob", "sex"], L3: ["identityDocument", "mobileVerified"], L4: ["address", "emergencyContact"] },
-    workflows: { ...STANDARD_WORKFLOWS },
-  },
-  kiorex: {  // deprecated alias, same policy as kiorly
-    vertical: "kiorex", defaultWorkflow: "standard",
     levels: { L1: ["name", "mobile"], L2: ["dob", "sex"], L3: ["identityDocument", "mobileVerified"], L4: ["address", "emergencyContact"] },
     workflows: { ...STANDARD_WORKFLOWS },
   },

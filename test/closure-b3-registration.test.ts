@@ -122,7 +122,7 @@ describe("B3 policy layering", () => {
 
 describe("B3 no-phone registration", () => {
   const nameOnly = { nameEn: "Mona Ali" };
-  for (const v of ["clinic", "dental", "kiorex"] as Vertical[]) {
+  for (const v of ["clinic", "dental", "kiorly"] as Vertical[]) {
     it(`quick registration without a phone is allowed (${v})`, () => {
       const a = assessRegistrationMode(nameOnly, v, "A_QUICK_LOCAL");
       expect(a.blocking).toBe(false);

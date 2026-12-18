@@ -502,11 +502,6 @@ export const KIORLY_FHIR_BASE = "https://kiorly.com/fhir";
 export const KIORLY_MATCH_OUTCOME_URL = `${KIORLY_FHIR_BASE}/StructureDefinition/match-outcome`;
 export const KIORLY_APPROX_AGE_URL = `${KIORLY_FHIR_BASE}/StructureDefinition/approx-age-years`;
 export const KIORLY_MOBILE_VERIFIED_URL = `${KIORLY_FHIR_BASE}/StructureDefinition/mobile-verified`;
-/** Deprecated legacy URLs: still exported so readers can recognise old records; never emitted. */
-export const KIOREX_FHIR_BASE = "https://kiorex.health/fhir";
-export const KIOREX_MATCH_OUTCOME_URL = `${KIOREX_FHIR_BASE}/StructureDefinition/match-outcome`;
-export const KIOREX_APPROX_AGE_URL = `${KIOREX_FHIR_BASE}/StructureDefinition/approx-age-years`;
-export const KIOREX_MOBILE_VERIFIED_URL = `${KIOREX_FHIR_BASE}/StructureDefinition/mobile-verified`;
 
 export type FhirMatchGrade = "certain" | "probable" | "possible" | "certainly-not";
 

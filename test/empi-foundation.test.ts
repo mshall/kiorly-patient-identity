@@ -182,7 +182,7 @@ describe("registration modes", () => {
   });
 
   it("Mode G is refused outside pharmacy (not a general identity bypass)", () => {
-    for (const v of ["clinic", "lab", "radiology", "dental", "nurse", "kiorex"] as const) {
+    for (const v of ["clinic", "lab", "radiology", "dental", "nurse", "kiorly"] as const) {
       const r = assessRegistrationMode({}, v, "G_ANONYMOUS_RETAIL");
       expect(r.blocking, v).toBe(true);
     }

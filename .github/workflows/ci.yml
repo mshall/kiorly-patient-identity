@@ -3,8 +3,34 @@ on:
   push:
     branches: [main]
   pull_request:
+
+permissions:
+  contents: read
+
+# Superseded PR runs are cancelled; in-flight main runs are never cancelled (deploys can hang off them).
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.c.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 1 }
+      - id: c
+        uses: mshall/kiorly-workspace/.github/actions/changes@48179f42512f9631b972e648716e553bdc32052d
+        with:
+          docs-regex: '(^|/)[^/]+\.md$'
+
   test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -23,3 +49,16 @@ jobs:
         with:
           name: kiorly-patient-identity-tarball
           path: dist-pack/*.tgz
+
+  # Always runs; one stable required check. Passes when every job passed, or when the change was docs-only (heavy jobs skip).
+  ci-required:
+    name: ci-required
+    if: always()
+    needs: [changes, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: mshall/kiorly-workspace/.github/actions/aggregate@48179f42512f9631b972e648716e553bdc32052d
+        with:
+          needs: ${{ toJSON(needs) }}
+          docs-only: ${{ needs.changes.outputs.code != 'true' }}

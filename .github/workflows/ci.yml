@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v7
         with: { fetch-depth: 1 }
       - id: c
-        uses: mshall/kiorly-workspace/.github/actions/changes@48179f42512f9631b972e648716e553bdc32052d
+        uses: mshall/kiorly-workspace/.github/actions/changes@88d1e5c71857eff6a2c2fd537da72728a1a9774f
         with:
           docs-regex: '(^|/)[^/]+\.md$'
 
@@ -58,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: mshall/kiorly-workspace/.github/actions/aggregate@48179f42512f9631b972e648716e553bdc32052d
+      - uses: mshall/kiorly-workspace/.github/actions/aggregate@88d1e5c71857eff6a2c2fd537da72728a1a9774f
         with:
           needs: ${{ toJSON(needs) }}
           docs-only: ${{ github.event_name == 'pull_request' && needs.changes.outputs.code != 'true' }}

@@ -29,7 +29,7 @@ jobs:
 
   test:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: github.event_name != 'pull_request' || needs.changes.outputs.code == 'true'
     timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
@@ -50,7 +50,7 @@ jobs:
           name: kiorly-patient-identity-tarball
           path: dist-pack/*.tgz
 
-  # Always runs; one stable required check. Passes when every job passed, or when the change was docs-only (heavy jobs skip).
+  # Always runs; one stable required check. Passes when every job passed, or when a PR is docs-only (heavy jobs skip; main always runs everything).
   ci-required:
     name: ci-required
     if: always()
@@ -61,4 +61,4 @@ jobs:
       - uses: mshall/kiorly-workspace/.github/actions/aggregate@48179f42512f9631b972e648716e553bdc32052d
         with:
           needs: ${{ toJSON(needs) }}
-          docs-only: ${{ needs.changes.outputs.code != 'true' }}
+          docs-only: ${{ github.event_name == 'pull_request' && needs.changes.outputs.code != 'true' }}

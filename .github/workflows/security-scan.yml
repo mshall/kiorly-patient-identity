@@ -1,0 +1,20 @@
+# Weekly security scan. The jobs live once in the Kiorly CI library (reusable workflow in kiorly-workspace); every repo calls it the same way.
+# Schedule and manual dispatch only; blocking behaviour is the library's (gitleaks full history, semgrep OSS, npm audit high). Added by D-E PR 9.
+# Tuesday slot chosen so it never overlaps the Monday 03:xx scans of the other repos.
+name: security-scan
+
+on:
+  schedule:
+    - cron: '57 3 * * 2' # Tuesdays 03:57 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    uses: mshall/kiorly-workspace/.github/workflows/kiorly-security-scan.yml@5824d6a87fd33249206c56d243728954add7db90

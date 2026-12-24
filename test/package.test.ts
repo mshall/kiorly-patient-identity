@@ -4,7 +4,7 @@ import * as api from "../src/index.js";
 
 describe("package surface", () => {
   it("exports the version and every module's main functions", () => {
-    expect(api.PATIENT_IDENTITY_VERSION).toBe("0.7.0");
+    expect(api.PATIENT_IDENTITY_VERSION).toBe("0.8.0");
     const required = [
       "toAsciiDigits", "stripNonDigits", "normalizeArabicName", "tokenizeName", "normalizeLatinName", "transliterationKeys", "arabicToLatinKey",
       "normalizeEgyptianMobile", "normalizePhone", "getCountryAdapter", "registerCountryAdapter", "EG_GOVERNORATES", "rankCandidates", "matchRecords",
@@ -14,6 +14,7 @@ describe("package surface", () => {
       "planImport", "assertNoPii", "EVENT_SCHEMAS", "canActFor", "isMinor", "dependentTransitionDue",
       "generateKupid", "isKupid", "assessAssurance", "evaluateLinkingAuthorization", "assessRegistrationMode", "resolutionStateFromMatch",
       "EmpiRegistry", "assessAssuranceNow", "InMemoryEmpiPersistence", "EmpiInvariantError", "REGISTRATION_FIELD_CATALOGUE", "resolveRegistrationPolicy", "deriveEligibleRegistrationModes",
+      "HashChain", "ProvenanceLedger", "DuplicateReviewQueue", "AccessHistoryLog", "EmergencyAccessGovernor", "verifyPropagation",
     ];
     for (const name of required) expect(api, name).toHaveProperty(name);
   });

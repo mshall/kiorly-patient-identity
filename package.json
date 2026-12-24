@@ -29,7 +29,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node scripts/build-dts.mjs",
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "bench": "npm run build && node bench/run.mjs",
@@ -39,7 +39,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "tsup": "^9.0.0",
-    "typescript": "~6.0.3",
+    "typescript": "~7.1.2",
     "vitest": "^5.1.1"
   }
 }

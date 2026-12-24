@@ -6,7 +6,7 @@
   "private": false,
   "type": "module",
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=26.13.0"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

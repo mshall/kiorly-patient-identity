@@ -37,9 +37,9 @@
     "pack:local": "npm run build && mkdir -p dist-pack && npm pack --pack-destination dist-pack"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.12",
     "tsup": "^9.0.0",
-    "typescript": "~5.9.3",
+    "typescript": "~6.0.3",
     "vitest": "^5.1.1"
   }
 }

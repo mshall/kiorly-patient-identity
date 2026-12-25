@@ -1,0 +1,24 @@
+# IP exposure gate (founder decision D-KRIP-ACTION-1). Reuses the shared action of kiorly-ui-components by pinned SHA; nothing is copied.
+# Trusted events only (push to main, manual dispatch): the private denylist secret is never passed on pull_request, so a PR can neither print it nor use pass/fail as an oracle.
+# Fail closed: the denylist is required; a missing, unreadable or empty secret fails the run.
+name: ip-exposure
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ip-exposure-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  ip-exposure-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 1, persist-credentials: false }
+      - uses: mshall/kiorly-ui-components/.github/actions/ip-exposure-gate@347e7b697c0389d58e6101bba0c1ee82368652e9
+        with:
+          denylist: ${{ secrets.KIORLY_IP_DENYLIST }}
+          require: 'true'

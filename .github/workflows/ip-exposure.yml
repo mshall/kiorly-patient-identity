@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 1, persist-credentials: false }
-      - uses: mshall/kiorly-ui-components/.github/actions/ip-exposure-gate@347e7b697c0389d58e6101bba0c1ee82368652e9
+      - uses: mshall/kiorly-ui-components/.github/actions/ip-exposure-gate@2f2ad35c30f8c259bcee03c12b07e66a4bf7cb19
         with:
           denylist: ${{ secrets.KIORLY_IP_DENYLIST }}
           require: 'true'
